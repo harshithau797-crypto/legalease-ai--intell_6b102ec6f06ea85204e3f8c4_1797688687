@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nine-Stage Workflow — LegalEase AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#30243D',
+        'soft-lavender': '#B9A7D6',
+        'warm-ivory': '#FAF7F2',
+        'champagne-gold': '#D6B77A',
+        'dark-ink': '#292532',
+        'pure-white': '#FFFFFF',
+        'pale-lavender': '#EAE2F4',
+        'primary': '#30243D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4F415C',
+        'primary-subtle': '#EAE2F4',
+        'on-primary-subtle': '#292532',
+        'secondary': '#B9A7D6',
+        'on-secondary': '#22143A',
+        'tertiary': '#D6B77A',
+        'on-tertiary': '#261A00',
+        'surface': '#FAF7F2',
+        'on-surface': '#292532',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#292532',
+        'surface-panel': '#EAE2F4',
+        'on-surface-panel': '#292532',
+        'surface-muted': '#F3F0EB',
+        'on-surface-muted': '#5F5E5B',
+        'outline': '#CCC4CD',
+        'outline-subtle': '#E8E0E9',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#14492E',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#5C3700',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'info': '#4E4068',
+        'on-info': '#FFFFFF',
+        'info-container': '#EAE2F4',
+        'on-info-container': '#292532',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-expand': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-primary text-on-primary justify-between border-r border-primary-hover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Brand Lockup -->
+        <div class="flex items-center gap-gutter-sm px-1">
+          <div class="w-8 h-8 rounded-md bg-primary-hover flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-lg text-tertiary" aria-hidden="true">balance</span>
+          </div>
+          <div>
+            <div class="font-headline text-headline-sm text-on-primary leading-tight" data-design-text-token="headline-sm">LegalEase AI</div>
+            <div class="font-label text-label-sm text-surface-panel" data-design-text-token="label-sm">Intelligent legal workspace</div>
+          </div>
+        </div>
+
+        <!-- Active Matter Card -->
+        <div class="rounded-md bg-primary-hover px-3 py-2 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Active Matter</span>
+          <span class="font-title text-title-md text-on-primary leading-snug" data-design-text-token="title-md">Apex Cloud MSA v4.2</span>
+          <span class="font-body text-body-sm text-surface-panel" data-design-text-token="body-sm">Meridian Financial Group</span>
+        </div>
+
+        <!-- Grouped Primary Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-3">
+          <!-- WORKSPACE -->
+          <div class="flex flex-col gap-0.5 border-t border-primary-hover pt-2.5">
+            <div class="px-2.5 pb-1 font-label text-label-sm uppercase tracking-wider text-tertiary" data-design-text-token="label-sm">WORKSPACE</div>
+            <a href="../01-document-overview/DocumentOverview.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="../02-document-upload/DocumentUpload.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg">Document upload</span>
+            </a>
+            <a href="../03-workflow-stepper/WorkflowStepper.html" aria-current="page" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded bg-primary-hover text-on-primary font-label text-label-lg font-semibold transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-tertiary" aria-hidden="true">linear_scale</span>
+              <span data-design-text-token="label-lg">Analysis workflow</span>
+            </a>
+          </div>
+
+          <!-- LEGAL ANALYSIS -->
+          <div class="flex flex-col gap-0.5 border-t border-primary-hover pt-2.5">
+            <div class="px-2.5 pb-1 font-label text-label-sm uppercase tracking-wider text-tertiary" data-design-text-token="label-sm">LEGAL ANALYSIS</div>
+            <a href="../04-clause-explanations/ClauseExplanations.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">article</span>
+              <span data-design-text-token="label-lg">Clause analysis</span>
+            </a>
+            <a href="../05-obligation-matrix/ObligationMatrix.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-lg">Obligation matrix</span>
+            </a>
+            <a href="../06-deadline-timeline/DeadlineTimeline.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">event_note</span>
+              <span data-design-text-token="label-lg">Deadline timeline</span>
+            </a>
+            <a href="../07-risk-analysis/RiskAnalysis.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">shield</span>
+              <span data-design-text-token="label-lg">Risk intelligence</span>
+            </a>
+            <a href="../08-counsel-questions/CounselQuestions.html" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg text-surface-panel" aria-hidden="true">help_outline</span>
+              <span data-design-text-token="label-lg">Counsel questions</span>
+            </a>
+          </div>
+
+          <!-- AI INTELLIGENCE -->
+          <div class="flex flex-col gap-1.5 border-t border-primary-hover pt-2.5">
+            <div class="px-2.5 font-label text-label-sm uppercase tracking-wider text-tertiary" data-design-text-token="label-sm">AI INTELLIGENCE</div>
+            <a href="../09-rag-assistant/RagAssistant.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-secondary text-on-secondary hover:bg-surface-panel transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-xl shrink-0" aria-hidden="true">auto_awesome</span>
+              <div class="min-w-0">
+                <div class="font-label text-label-lg font-bold leading-tight" data-design-text-token="label-lg">Lexora AI</div>
+                <div class="font-body text-body-sm leading-tight" data-design-text-token="body-sm">Grounded legal assistant</div>
+              </div>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-primary-hover flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md shrink-0">EV</div>
+        <div class="min-w-0">
+          <div class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Elena Vance, Esq.</div>
+          <div class="font-body text-body-sm text-surface-panel" data-design-text-token="body-sm">Senior Commercial Counsel</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-card border-b border-outline-subtle px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:bg-surface-panel">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <div class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Analysis Pipeline · Apex Cloud MSA v4.2</div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Nine-Stage Workflow</h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../09-rag-assistant/RagAssistant.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface-card text-primary border border-outline hover:bg-surface-panel transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg text-tertiary" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask Lexora</span>
+          </a>
+          <a href="../02-document-upload/DocumentUpload.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-lg text-tertiary" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Document</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-page-margin max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Overall Progress Bar Card -->
+        <section class="bg-surface-card rounded-md border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pipeline Execution Progress</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Stage 6 of 9 currently running · Estimated completion in 18 seconds</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm tabular-nums">
+              <span class="material-symbols-outlined text-sm text-primary" aria-hidden="true">sync</span>
+              <span>64% Complete</span>
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-panel overflow-hidden">
+            <div class="h-full w-2/3 bg-secondary rounded-full"></div>
+          </div>
+        </section>
+
+        <!-- 2-Column Stepper + Stage Inspector -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- 9-Stage Stepper List (7 cols) -->
+          <section class="lg:col-span-7 bg-surface-card rounded-md border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm" data-design-text-token="headline-md">Analysis Stages</h2>
+
+            <ol class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-label text-label-sm tabular-nums">1</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Document Ingestion &amp; OCR</div>
+                    <div class="font-body text-body-sm text-on-surface-muted tabular-nums">48 pages · 19,420 tokens extracted in 1.4s</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-label text-label-sm tabular-nums">2</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Structure &amp; Section Parsing</div>
+                    <div class="font-body text-body-sm text-on-surface-muted tabular-nums">16 articles · 42 numbered clauses mapped in 2.1s</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-label text-label-sm tabular-nums">3</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Party &amp; Entity Extraction</div>
+                    <div class="font-body text-body-sm text-on-surface-muted tabular-nums">2 contracting entities · 31 defined terms in 1.8s</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-label text-label-sm tabular-nums">4</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Clause Classification</div>
+                    <div class="font-body text-body-sm text-on-surface-muted tabular-nums">42 clauses tagged across 12 legal taxonomies in 3.2s</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-label text-label-sm tabular-nums">5</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Plain-English Explanation</div>
+                    <div class="font-body text-body-sm text-on-surface-muted tabular-nums">42 summaries &amp; redline notes generated in 4.5s</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+              </li>
+
+              <!-- Active Stage 6 -->
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface-panel border border-secondary">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums">6</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Obligation Mapping</div>
+                    <div class="font-body text-body-sm text-on-surface-muted tabular-nums">Assigning Provider &amp; Customer duties · 14/18 mapped</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm">In Progress</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface-muted border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-surface-card text-on-surface-muted border border-outline flex items-center justify-center font-label text-label-sm tabular-nums">7</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface-muted">Deadline &amp; Milestone Extraction</div>
+                    <div class="font-body text-body-sm text-on-surface-muted">Waiting for Stage 6 completion</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-card text-on-surface-muted border border-outline-subtle font-label text-label-sm">Queued</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface-muted border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-surface-card text-on-surface-muted border border-outline flex items-center justify-center font-label text-label-sm tabular-nums">8</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface-muted">Seven-Category Risk Scoring</div>
+                    <div class="font-body text-body-sm text-on-surface-muted">Waiting for Stage 7 completion</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-card text-on-surface-muted border border-outline-subtle font-label text-label-sm">Queued</span>
+              </li>
+
+              <li class="flex items-center justify-between p-gutter-md rounded bg-surface-muted border border-outline-subtle">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-7 h-7 rounded-full bg-surface-card text-on-surface-muted border border-outline flex items-center justify-center font-label text-label-sm tabular-nums">9</span>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface-muted">RAG Vector Indexing &amp; QA</div>
+                    <div class="font-body text-body-sm text-on-surface-muted">Waiting for Stage 8 completion</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-card text-on-surface-muted border border-outline-subtle font-label text-label-sm">Queued</span>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Stage Detail Inspector (5 cols) -->
+          <aside class="lg:col-span-5 bg-surface-panel rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <span class="font-label text-label-sm text-primary">Active Stage Inspector</span>
+                <h2 class="font-headline text-headline-md text-on-surface-panel" data-design-text-token="headline-md">Stage 6: Obligation Mapping</h2>
+              </div>
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">fact_check</span>
+            </header>
+
+            <div class="bg-surface-card rounded p-gutter-md border border-outline-subtle flex flex-col gap-gutter-sm">
+              <div class="font-label text-label-md text-on-surface">Live Extraction Log</div>
+              <div class="font-mono text-mono-sm text-on-surface-muted flex flex-col gap-1 tabular-nums">
+                <div>[16:14:02] Parsed § 4.1(a) → Provider: Annual SOC 2</div>
+                <div>[16:14:03] Parsed § 5.2(b) → Provider: 99.95% Uptime</div>
+                <div>[16:14:04] Parsed § 7.1(a) → Customer: Net-30 Payment</div>
+                <div>[16:14:05] Mapping § 8.3 → Mutual: Breach Notice</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="px-gutter-md py-2 rounded bg-surface-card text-primary border border-outline font-label text-label-md hover:bg-surface">Pause Pipeline</button>
+              <a href="../05-obligation-matrix/ObligationMatrix.html" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Preview Matrix</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
