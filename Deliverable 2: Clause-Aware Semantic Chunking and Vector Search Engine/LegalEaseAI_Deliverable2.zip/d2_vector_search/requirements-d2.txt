@@ -1,0 +1,7 @@
+﻿# Deliverable 2: Clause-Aware Semantic Chunking & Vector Search Engine
+sentence-transformers>=3.0.0
+torch>=2.1.0
+chromadb>=1.5.0
+numpy>=1.24.0
+pydantic>=2.0.0
+pytest>=8.0.0
